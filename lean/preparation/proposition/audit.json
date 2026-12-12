@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the finite ordinal type is empty. At a positive index its elements give the full range from zero through one less than that index.",
+      "clause": "cigler-recurrence",
+      "conclusion": "The convolution uses the exponent equal to the summation index plus one and the second sequence index equal to the recurrence index minus the summation index minus one.",
+      "definitions": "In the preceding appendix paragraph Cigler’s sequence starts at one and the next term is the current term plus the stated convolution.",
+      "dependencies": "The initial value and recurrence determine the matrix entries used in the determinant assertion. Finite ordinal bounds make both subtractions valid.",
+      "hypotheses": "The indeterminate is interpreted as the polynomial generator over the integers as fixed before the sequence declaration.",
+      "nonvacuity": "Every term used in the sum precedes the term being defined, so ordinary recursion defines the sequence and the equations determine it uniquely.",
+      "quantifiers": "The sequence has one entry at each natural index, and its recurrence is asserted at every natural recurrence index.",
+      "scope_and_credit": "Oh and Scrimshaw attribute this particular recurrence to Johann Cigler on page sixty-two before posing their conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes one and two give just the constant term. Size three also includes the cubic term because the upper endpoint is included.",
+      "clause": "auxiliary-sum",
+      "conclusion": "The finite range of the floor plus one gives precisely the geometric sum printed at the start of the conjecture.",
+      "definitions": "The sum starts at zero, ends at the floor of the matrix size divided by three and has exponent three times the summation index.",
+      "dependencies": "The sum is used in the auxiliary factor, the square condition and the divisibility condition.",
+      "hypotheses": "Division of a natural matrix size by three gives the floor required by the first displayed definition in the conjecture.",
+      "nonvacuity": "Even the smallest positive matrix sizes have a defined auxiliary sum, with a constant term equal to one.",
+      "quantifiers": "The auxiliary sum is available at every natural matrix size, and the source uses it at each positive size.",
+      "scope_and_credit": "Oh and Scrimshaw introduce this sum at the beginning of Conjecture A dot Three on page sixty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound of one is retained in the filtered sum. In particular the constant term is excluded from that branch.",
+      "clause": "inherited-factor",
+      "conclusion": "The divisible-size branch sums the required powers of the indeterminate, and the other branch multiplies the auxiliary sum by the indeterminate plus one.",
+      "definitions": "For sizes divisible by three the filtered closed interval runs from one through the size and excludes summation indices congruent to one modulo three.",
+      "dependencies": "The short branch uses the auxiliary sum, which is the same geometric sum written out in the preceding conjecture.",
+      "hypotheses": "The short product branch applies to both other residue classes of the matrix size modulo three.",
+      "nonvacuity": "Positive multiples of three occur and have eligible summation indices. Both remaining size classes also occur among positive sizes.",
+      "quantifiers": "The piecewise polynomial factor is defined at every natural size, including every positive size in the determinant assertion.",
+      "scope_and_credit": "The factor definition is printed immediately before the shift-two assertion in Conjecture A dot Two and is reused by Conjecture A dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the matrix has a single entry, the third Cigler polynomial, and the sign exponent is zero.",
+      "clause": "signed-shift-three-determinant",
+      "conclusion": "The determinant is equal to the printed sign times the indeterminate raised to the chosen exponent times the inherited factor.",
+      "definitions": "The square matrix uses finite ordinal row and column indices. Its entry is the Cigler polynomial indexed by their sum plus three.",
+      "dependencies": "The determinant identity uses the printed inherited factor. The separate polynomial is shared by both ensuing implications and the coefficient condition.",
+      "hypotheses": "The size must be positive and the same sequence must satisfy both its initial value and the recurrence at every index.",
+      "nonvacuity": "The sequence is determined by its recursion and the positive-size guard admits every positive matrix size.",
+      "quantifiers": "The proposition ranges over every natural size at least one and chooses a natural exponent and a polynomial separately for each size.",
+      "scope_and_credit": "This is Oh and Scrimshaw’s displayed equality in the first arXiv version. The printed right hand side uses the factor from the preceding conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is included and coefficients beyond the degree are zero, in agreement with the source’s domain.",
+      "clause": "nonnegative-coefficients",
+      "conclusion": "Lean requires coefficientwise nonnegativity for the same polynomial that occurs in the two further conditions.",
+      "definitions": "An integer polynomial belongs to the source’s nonnegative-coefficient class exactly when every integer coefficient is at least zero.",
+      "dependencies": "The coefficient condition uses integer polynomial coefficients and binds the witness that appears in both following branch conditions.",
+      "hypotheses": "The coefficient condition is part of the existential specification at every size, regardless of the size residue.",
+      "nonvacuity": "The polynomial domain includes zero and the specified square has nonnegative coefficients, so the coefficient condition admits the relevant witnesses.",
+      "quantifiers": "A polynomial is chosen for each positive matrix size and its coefficients are tested at every natural degree.",
+      "scope_and_credit": "The nonnegative-coefficient domain is stated by Oh and Scrimshaw directly after the determinant equality on page sixty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This branch already applies at size one, when the auxiliary sum is one and the prescribed witness is the square of the indeterminate plus one.",
+      "clause": "residue-one-square",
+      "conclusion": "The implication concludes an equality with the specified product of squares, each with exponent two.",
+      "definitions": "The required polynomial is the square of the indeterminate plus one multiplied by the square of the auxiliary sum.",
+      "dependencies": "The expression uses the auxiliary sum and the same nonnegative-coefficient witness introduced for the given size.",
+      "hypotheses": "The remainder of the matrix size modulo three must equal one, and the witness is chosen in the integer polynomial ring.",
+      "nonvacuity": "Sizes one, four and subsequent members of this residue class genuinely activate the implication.",
+      "quantifiers": "At each positive size, the same polynomial witness must satisfy the square identity whenever the size has remainder one.",
+      "scope_and_credit": "This is the first “Moreover” condition following the equality in Oh and Scrimshaw’s Conjecture A dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor is one at size two. Later sizes in this residue class have a nonconstant divisor.",
+      "clause": "residue-two-divisibility",
+      "conclusion": "The chosen polynomial is a multiple of the auxiliary sum by an integer polynomial quotient.",
+      "definitions": "The divisibility relation gives the auxiliary sum as divisor and the chosen nonnegative-coefficient polynomial as dividend.",
+      "dependencies": "The divisibility condition uses the inclusive geometric sum and the witness that already carries the coefficient constraint.",
+      "hypotheses": "The remainder of the size modulo three must equal two. The relation is interpreted in the ring of integer polynomials.",
+      "nonvacuity": "Positive sizes with remainder two exist, including sizes beyond the constant-divisor case.",
+      "quantifiers": "At each positive size, the same polynomial witness must be divisible by the auxiliary sum whenever the size has remainder two.",
+      "scope_and_credit": "This is the second “Moreover” condition of Conjecture A dot Three, with the direction of divisibility given on page sixty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial comparison the sizes are one and two and both factors equal the indeterminate plus one.",
+      "clause": "following-factor-note",
+      "conclusion": "The factors agree because the auxiliary sums have equal upper endpoints and the prefactor is the same.",
+      "definitions": "Both sizes fall in the product branch of the factor, and each has the same floor quotient in the auxiliary sum.",
+      "dependencies": "The equality follows directly from the displayed factor and auxiliary-sum definitions, which together are the anchored Lean fragment.",
+      "hypotheses": "The comparison uses the positive remainder classes one and two and the auxiliary sum defined with division by three.",
+      "nonvacuity": "The two size classes contain entire progressions of positive sizes beginning with one and two.",
+      "quantifiers": "The note compares the factors for the two indicated positive sizes for any natural index.",
+      "scope_and_credit": "Oh and Scrimshaw record this equality as a note on page sixty-three. It is a consequence of the definitions and adds no independent proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b29f69ca64cb487b53dbcd5bd3f37c3a0399bb06209a7f3c0031ebab547d0b2a",
+  "repository": "lean4human/L4H-20261212-000929-BC98-OhScrimshawThirdShiftMotzkinHankelConjecture",
+  "reviewer_operation": "site-review-ztsgqCahLJ_Ax1ZWAn-gVYerv-U4f8hXl09tFfMErwM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition accounts for the defining recurrence on page sixty-two, the inherited factor, the auxiliary sum, the determinant equality at all positive sizes, the nonnegative coefficient condition and both residue implications. The page-sixty-three note follows from the shared floor quotient in the two nonzero residue classes. The printed equality uses the inherited factor and the residue conditions use the separately quantified polynomial, just as the paper prints them.",
+  "source_digest": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020",
+  "target_id": "proposition"
+}
