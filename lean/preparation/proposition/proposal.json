@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be an indeterminate. All displayed polynomial identities and divisibility are in $\\mathbb{Z}[q]$. Define Cigler's sequence $M_r(q)$ for every integer $r\\ge 0$ by\n\n$$\nM_0(q)=1,\\qquad\nM_{r+1}(q)=M_r(q)+\\sum_{k=0}^{r-1} q^{k+1}M_k(q)M_{r-k-1}(q).\n$$\n\nThe sum is empty at $r=0$.",
+      "id": "cigler-recurrence",
+      "lean_fragment": "  ∃ motzkin : ℕ → Polynomial ℤ,\n    motzkin 0 = 1 ∧\n    (∀ n : ℕ,\n      motzkin (n + 1) = motzkin n +\n        (Finset.univ : Finset (Fin n)).sum (fun k =>\n          q ^ (k.val + 1) * motzkin k.val * motzkin (n - k.val - 1))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt_n(q)=\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n\\qquad\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k\n    & \\text{if } n\\equiv 0\\pmod 3,\\\\\n(q+1)t_n(q) & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "auxiliary-sum",
+      "lean_fragment": "  let t : ℕ → Polynomial ℤ := fun n =>\n    (Finset.range (n / 3 + 1)).sum (fun k => q ^ (3 * k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt_n(q)=\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n\\qquad\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k\n    & \\text{if } n\\equiv 0\\pmod 3,\\\\\n(q+1)t_n(q) & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "inherited-factor",
+      "lean_fragment": "  let f : ℕ → Polynomial ℤ := fun n =>\n    if n % 3 = 0 then\n      ((Finset.Icc 1 n).filter (fun k => k % 3 ≠ 1)).sum (fun k => q ^ k)\n    else\n      (q + 1) * t n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The printed conjecture asserts that for every integer $n\\ge 1$ there exist an integer $c_n\\ge 0$ and a polynomial $g_n(q)\\in\\mathbb{Z}_{\\ge 0}[q]$ such that\n\n$$\n\\det\\bigl[M_{i+j+3}(q)\\bigr]_{0\\le i,j<n}\n  =(-1)^{\\lfloor n/3\\rfloor}q^{c_n}f_n(q).\n$$",
+      "id": "signed-shift-three-determinant",
+      "lean_fragment": "    (∀ n : ℕ, 1 ≤ n →\n      ∃ (c : ℕ) (g : Polynomial ℤ),\n        Matrix.det (Matrix.of (fun i j : Fin n => motzkin (i.val + j.val + 3))) =\n          (-1 : Polynomial ℤ) ^ (n / 3) * q ^ c * f n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The printed conjecture asserts that for every integer $n\\ge 1$ there exist an integer $c_n\\ge 0$ and a polynomial $g_n(q)\\in\\mathbb{Z}_{\\ge 0}[q]$ such that",
+      "id": "nonnegative-coefficients",
+      "lean_fragment": "      ∃ (c : ℕ) (g : Polynomial ℤ),\n        Matrix.det (Matrix.of (fun i j : Fin n => motzkin (i.val + j.val + 3))) =\n          (-1 : Polynomial ℤ) ^ (n / 3) * q ^ c * f n ∧\n        (∀ j : ℕ, 0 ≤ g.coeff j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n\\equiv 1\\pmod 3$, then $g_n(q)=(q+1)^2t_n(q)^2$. If $n\\equiv 2\\pmod 3$, then $t_n(q)\\mid g_n(q)$.",
+      "id": "residue-one-square",
+      "lean_fragment": "        (n % 3 = 1 → g = (q + 1) ^ 2 * (t n) ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n\\equiv 1\\pmod 3$, then $g_n(q)=(q+1)^2t_n(q)^2$. If $n\\equiv 2\\pmod 3$, then $t_n(q)\\mid g_n(q)$.",
+      "id": "residue-two-divisibility",
+      "lean_fragment": "        (n % 3 = 2 → t n ∣ g))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The printed equation uses $f_n$ and the conditions on the nonnegative-coefficient polynomial use $g_n$. On the following page the authors note that $f_{3m+1}(q)=f_{3m+2}(q)$ for $m\\ge 0$.",
+      "id": "following-factor-note",
+      "lean_fragment": "  let t : ℕ → Polynomial ℤ := fun n =>\n    (Finset.range (n / 3 + 1)).sum (fun k => q ^ (3 * k))\n  let f : ℕ → Polynomial ℤ := fun n =>\n    if n % 3 = 0 then\n      ((Finset.Icc 1 n).filter (fun k => k % 3 ≠ 1)).sum (fun k => q ^ k)\n    else\n      (q + 1) * t n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a777000342b04ff070c33f9f48b17fe70014ba61",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the printed determinant identity for every positive matrix size and the separate conditions on a polynomial with nonnegative integer coefficients in two residue classes modulo three.",
+      "credit": "Se-Jin Oh and Travis Scrimshaw posed the conjecture in Appendix A of the first arXiv version of Identities from representation theory. They credit Johann Cigler with the defining recurrence for the Motzkin polynomials.",
+      "motivation": "Oh and Scrimshaw use computations to ask for a signed factorization of the shift-three Hankel determinants of Cigler’s Motzkin polynomials. Their question follows known formulas for the unshifted and shift-one determinants.",
+      "statement": "For each integer $n\\ge 1$, define $t_n$ and take $f_n$ from the preceding conjecture in the paper.\n\n$$\nt_n(q)=\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n\\qquad\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k\n    & \\text{if } n\\equiv 0\\pmod 3,\\\\\n(q+1)t_n(q) & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe printed conjecture asserts that for every integer $n\\ge 1$ there exist an integer $c_n\\ge 0$ and a polynomial $g_n(q)\\in\\mathbb{Z}_{\\ge 0}[q]$ such that\n\n$$\n\\det\\bigl[M_{i+j+3}(q)\\bigr]_{0\\le i,j<n}\n  =(-1)^{\\lfloor n/3\\rfloor}q^{c_n}f_n(q).\n$$\n\nIf $n\\equiv 1\\pmod 3$, then $g_n(q)=(q+1)^2t_n(q)^2$. If $n\\equiv 2\\pmod 3$, then $t_n(q)\\mid g_n(q)$.\n\nThe printed equation uses $f_n$ and the conditions on the nonnegative-coefficient polynomial use $g_n$. On the following page the authors note that $f_{3m+1}(q)=f_{3m+2}(q)$ for $m\\ge 0$.",
+      "title": "Oh–Scrimshaw’s Conjecture on Shift-Three q-Motzkin Hankel Determinants (Printed Version)"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数矩阵阶数表达第一版印刷的行列式等式，并保留对另一个非负整数系数多项式在模三的两个余数类中各自提出的条件。",
+      "credit": "Se-Jin Oh 和 Travis Scrimshaw 在《表示论中的恒等式》arXiv 第一版的附录 A 中提出此猜想。他们将这列 Motzkin 多项式的定义递推归于 Johann Cigler。",
+      "motivation": "Oh 和 Scrimshaw 在已知零移位和一移位行列式公式的背景下，根据数值计算提出了 Cigler 的 Motzkin 多项式移位三 Hankel 行列式的带符号分解猜想。",
+      "statement": "对每个整数 $n\\ge 1$，定义 $t_n$，并采用论文上一条猜想所定义的 $f_n$。\n\n$$\nt_n(q)=\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n\\qquad\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k\n    & n\\equiv 0\\pmod 3,\\\\\n(q+1)t_n(q) & \\text{其他情形}.\n\\end{cases}\n$$\n\n印刷版猜想断言，对每个整数 $n\\ge 1$，都存在整数 $c_n\\ge 0$ 和多项式 $g_n(q)\\in\\mathbb{Z}_{\\ge 0}[q]$，使得\n\n$$\n\\det\\bigl[M_{i+j+3}(q)\\bigr]_{0\\le i,j<n}\n  =(-1)^{\\lfloor n/3\\rfloor}q^{c_n}f_n(q).\n$$\n\n若 $n\\equiv 1\\pmod 3$，则 $g_n(q)=(q+1)^2t_n(q)^2$。若 $n\\equiv 2\\pmod 3$，则 $t_n(q)\\mid g_n(q)$。\n\n原文的行列式等式使用 $f_n$，非负系数多项式的条件使用 $g_n$。作者在下一页指出，当 $m\\ge 0$ 时有 $f_{3m+1}(q)=f_{3m+2}(q)$。",
+      "title": "Oh 与 Scrimshaw 关于移位三的 q-Motzkin Hankel 行列式的猜想（印刷版）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000929-BC98-OhScrimshawThirdShiftMotzkinHankelConjecture",
+  "review_scope": {
+    "boundary_cases": "At recurrence index zero the summation set is empty. Matrix size one is included. Both summation endpoints in the geometric sum are included, and divisibility is required for matrix sizes congruent to two modulo three.",
+    "correspondence": {
+      "conclusion": "At each size the shift-three determinant equals the product of the printed sign, a monomial with nonnegative exponent, and the inherited factor. A separate polynomial has nonnegative coefficients and satisfies the two residue-dependent implications.",
+      "correspondence": "Natural-number division implements the printed floor. Finite ordinal indices implement the sum and matrix ranges. Integer polynomial equality, coefficient comparison, and divisibility realize the respective relations in the source.",
+      "definitions": "Cigler’s sequence is determined by its initial value and polynomial recurrence. The auxiliary geometric sum and the inherited piecewise factor are defined using the matrix size.",
+      "hypotheses": "The variable is an indeterminate over the integers. The determinant assertion ranges over every positive matrix size and the two extra implications use the indicated residue classes modulo three.",
+      "reviewer": "site-review-ztsgqCahLJ_Ax1ZWAn-gVYerv-U4f8hXl09tFfMErwM",
+      "scope": "The statement is the literal first-version conjecture. The preceding shift-two conjecture supplies the definition of the factor. The following even-shift conjecture poses a separate coefficient-positivity question. The note on page sixty-three follows from the factor definition.",
+      "source_statement": "The source is Conjecture A dot Three on page sixty-two of the first arXiv version, with the preceding definitions and the factor identity noted at the start of page sixty-three."
+    },
+    "dependencies": "The target uses the recurrence attributed to Cigler and the explicit factor definition before the conjecture. The determinant, polynomial operations and finite sums are from Mathlib.",
+    "domains": "The indeterminate is the polynomial generator over the integers. The recurrence index, matrix size, monomial exponent and coefficient index are natural numbers, with a positive lower bound specifically for the matrix size.",
+    "nonvacuity": "The initial value and recursive equations determine exactly one sequence by well-founded recursion. Each matrix of positive size therefore uses determined entries, and each residue condition applies to infinitely many positive sizes.",
+    "preparer": "site-publication-a777000342b04ff070c33f9f48b17fe70014ba61",
+    "reviewer": "site-review-ztsgqCahLJ_Ax1ZWAn-gVYerv-U4f8hXl09tFfMErwM",
+    "source_sha256": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020",
+    "target_digest": "d410648d948066fa48c3069d5097e89ba959ee7752e71d8ff9bd840bf7d59e91"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Se-Jin Oh",
+      "Travis Scrimshaw"
+    ],
+    "locator": "Appendix A, Conjecture A dot Three on page sixty-two, with the note at the start of page sixty-three.",
+    "path": "README.md",
+    "prior_credit": "Oh and Scrimshaw formulated the conjecture. They attribute the defining recurrence for the sequence to Johann Cigler.",
+    "revision": "a777000342b04ff070c33f9f48b17fe70014ba61",
+    "sha256": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020"
+  },
+  "source_digest": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020",
+  "sources": {
+    "README.md": {
+      "sha256": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let q : Polynomial ℤ := Polynomial.X\n  let t : ℕ → Polynomial ℤ := fun n =>\n    (Finset.range (n / 3 + 1)).sum (fun k => q ^ (3 * k))\n  let f : ℕ → Polynomial ℤ := fun n =>\n    if n % 3 = 0 then\n      ((Finset.Icc 1 n).filter (fun k => k % 3 ≠ 1)).sum (fun k => q ^ k)\n    else\n      (q + 1) * t n\n  ∃ motzkin : ℕ → Polynomial ℤ,\n    motzkin 0 = 1 ∧\n    (∀ n : ℕ,\n      motzkin (n + 1) = motzkin n +\n        (Finset.univ : Finset (Fin n)).sum (fun k =>\n          q ^ (k.val + 1) * motzkin k.val * motzkin (n - k.val - 1))) ∧\n    (∀ n : ℕ, 1 ≤ n →\n      ∃ (c : ℕ) (g : Polynomial ℤ),\n        Matrix.det (Matrix.of (fun i j : Fin n => motzkin (i.val + j.val + 3))) =\n          (-1 : Polynomial ℤ) ^ (n / 3) * q ^ c * f n ∧\n        (∀ j : ℕ, 0 ≤ g.coeff j) ∧\n        (n % 3 = 1 → g = (q + 1) ^ 2 * (t n) ^ 2) ∧\n        (n % 3 = 2 → t n ∣ g))\n",
+    "state": "preparing",
+    "target_digest": "d410648d948066fa48c3069d5097e89ba959ee7752e71d8ff9bd840bf7d59e91"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想给出 Cigler 数列的移位三 Hankel 行列式的带符号多项式分解，并对矩阵阶数的两个余数类提出多项式条件。"
         }
       },
+      "review": {
+        "boundary_cases": "At recurrence index zero the summation set is empty. Matrix size one is included. Both summation endpoints in the geometric sum are included, and divisibility is required for matrix sizes congruent to two modulo three.",
+        "correspondence": {
+          "conclusion": "At each size the shift-three determinant equals the product of the printed sign, a monomial with nonnegative exponent, and the inherited factor. A separate polynomial has nonnegative coefficients and satisfies the two residue-dependent implications.",
+          "correspondence": "Natural-number division implements the printed floor. Finite ordinal indices implement the sum and matrix ranges. Integer polynomial equality, coefficient comparison, and divisibility realize the respective relations in the source.",
+          "definitions": "Cigler’s sequence is determined by its initial value and polynomial recurrence. The auxiliary geometric sum and the inherited piecewise factor are defined using the matrix size.",
+          "hypotheses": "The variable is an indeterminate over the integers. The determinant assertion ranges over every positive matrix size and the two extra implications use the indicated residue classes modulo three.",
+          "reviewer": "site-review-ztsgqCahLJ_Ax1ZWAn-gVYerv-U4f8hXl09tFfMErwM",
+          "scope": "The statement is the literal first-version conjecture. The preceding shift-two conjecture supplies the definition of the factor. The following even-shift conjecture poses a separate coefficient-positivity question. The note on page sixty-three follows from the factor definition.",
+          "source_statement": "The source is Conjecture A dot Three on page sixty-two of the first arXiv version, with the preceding definitions and the factor identity noted at the start of page sixty-three."
+        },
+        "dependencies": "The target uses the recurrence attributed to Cigler and the explicit factor definition before the conjecture. The determinant, polynomial operations and finite sums are from Mathlib.",
+        "domains": "The indeterminate is the polynomial generator over the integers. The recurrence index, matrix size, monomial exponent and coefficient index are natural numbers, with a positive lower bound specifically for the matrix size.",
+        "evidence": {
+          "audit_sha256": "7ea2d961630937847b5c5fd630db16eedd903c4698487704e435e0ac24bbcc37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b29f69ca64cb487b53dbcd5bd3f37c3a0399bb06209a7f3c0031ebab547d0b2a"
+        },
+        "nonvacuity": "The initial value and recursive equations determine exactly one sequence by well-founded recursion. Each matrix of positive size therefore uses determined entries, and each residue condition applies to infinitely many positive sizes.",
+        "preparer": "site-publication-a777000342b04ff070c33f9f48b17fe70014ba61",
+        "reviewer": "site-review-ztsgqCahLJ_Ax1ZWAn-gVYerv-U4f8hXl09tFfMErwM",
+        "source_sha256": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020",
+        "target_digest": "d410648d948066fa48c3069d5097e89ba959ee7752e71d8ff9bd840bf7d59e91"
+      },
       "source": {
         "authors": [
           "Se-Jin Oh",
@@ -35,7 +59,7 @@
         "revision": "a777000342b04ff070c33f9f48b17fe70014ba61",
         "sha256": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d410648d948066fa48c3069d5097e89ba959ee7752e71d8ff9bd840bf7d59e91"
     }
   }
