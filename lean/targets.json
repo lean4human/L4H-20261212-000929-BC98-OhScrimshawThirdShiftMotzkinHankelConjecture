@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000929-BC98-OhScrimshawThirdShiftMotzkinHankelConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, define $t_n$ and take $f_n$ from the preceding conjecture in the paper.\n\n$$\nt_n(q)=\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n\\qquad\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k\n    & \\text{if } n\\equiv 0\\pmod 3,\\\\\n(q+1)t_n(q) & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe printed conjecture asserts that for every integer $n\\ge 1$ there exist an integer $c_n\\ge 0$ and a polynomial $g_n(q)\\in\\mathbb{Z}_{\\ge 0}[q]$ such that\n\n$$\n\\det\\bigl[M_{i+j+3}(q)\\bigr]_{0\\le i,j<n}\n  =(-1)^{\\lfloor n/3\\rfloor}q^{c_n}f_n(q).\n$$\n\nIf $n\\equiv 1\\pmod 3$, then $g_n(q)=(q+1)^2t_n(q)^2$. If $n\\equiv 2\\pmod 3$, then $t_n(q)\\mid g_n(q)$.\n\nThe printed equation uses $f_n$ and the conditions on the nonnegative-coefficient polynomial use $g_n$. On the following page the authors note that $f_{3m+1}(q)=f_{3m+2}(q)$ for $m\\ge 0$.",
+          "title": "Oh–Scrimshaw’s Conjecture on Shift-Three q-Motzkin Hankel Determinants (Printed Version)",
+          "value": "The conjecture proposes a signed polynomial factorization of the shift-three Hankel determinants of Cigler’s sequence and prescribes polynomial conditions for two residue classes of the matrix size."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，定义 $t_n$，并采用论文上一条猜想所定义的 $f_n$。\n\n$$\nt_n(q)=\\sum_{k=0}^{\\lfloor n/3\\rfloor}q^{3k},\n\\qquad\nf_n(q)=\n\\begin{cases}\n\\displaystyle\\sum_{\\substack{1\\le k\\le n\\\\k\\not\\equiv 1\\pmod 3}}q^k\n    & n\\equiv 0\\pmod 3,\\\\\n(q+1)t_n(q) & \\text{其他情形}.\n\\end{cases}\n$$\n\n印刷版猜想断言，对每个整数 $n\\ge 1$，都存在整数 $c_n\\ge 0$ 和多项式 $g_n(q)\\in\\mathbb{Z}_{\\ge 0}[q]$，使得\n\n$$\n\\det\\bigl[M_{i+j+3}(q)\\bigr]_{0\\le i,j<n}\n  =(-1)^{\\lfloor n/3\\rfloor}q^{c_n}f_n(q).\n$$\n\n若 $n\\equiv 1\\pmod 3$，则 $g_n(q)=(q+1)^2t_n(q)^2$。若 $n\\equiv 2\\pmod 3$，则 $t_n(q)\\mid g_n(q)$。\n\n原文的行列式等式使用 $f_n$，非负系数多项式的条件使用 $g_n$。作者在下一页指出，当 $m\\ge 0$ 时有 $f_{3m+1}(q)=f_{3m+2}(q)$。",
+          "title": "Oh 与 Scrimshaw 关于移位三的 q-Motzkin Hankel 行列式的猜想（印刷版）",
+          "value": "该猜想给出 Cigler 数列的移位三 Hankel 行列式的带符号多项式分解，并对矩阵阶数的两个余数类提出多项式条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Se-Jin Oh",
+          "Travis Scrimshaw"
+        ],
+        "locator": "Appendix A, Conjecture A dot Three on page sixty-two, with the note at the start of page sixty-three.",
+        "path": "README.md",
+        "prior_credit": "Oh and Scrimshaw formulated the conjecture. They attribute the defining recurrence for the sequence to Johann Cigler.",
+        "revision": "a777000342b04ff070c33f9f48b17fe70014ba61",
+        "sha256": "bcf4a50553c790b72002eeb0fe28ae8cc4321e8d43981943310c1ec3976ca020"
+      },
+      "state": "preparing",
+      "target_digest": "d410648d948066fa48c3069d5097e89ba959ee7752e71d8ff9bd840bf7d59e91"
+    }
+  }
 }
